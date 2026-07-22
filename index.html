@@ -357,21 +357,64 @@ main { overflow: hidden; }
 .category-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
 .category-tags span { padding: 5px 8px; border: 1px solid var(--line-soft); border-radius: 999px; color: var(--muted); font-size: 9px; }
 
-.location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.location-card { position: relative; min-height: 480px; padding: 33px; overflow: hidden; border: 1px solid var(--line-soft); border-radius: var(--radius); background: rgba(24, 27, 25, .85); }
-.location-card::after { position: absolute; top: -130px; right: -130px; width: 330px; height: 330px; border: 1px solid rgba(199, 166, 106, .09); border-radius: 50%; content: ""; }
-.location-card__head { position: relative; z-index: 2; display: flex; align-items: start; justify-content: space-between; gap: 20px; }
-.location-card__head small { color: var(--gold); font-size: 9px; letter-spacing: .2em; }
-.location-card__head h3 { margin: 5px 0 0; font-family: "Cormorant Garamond", "Noto Sans KR", serif; font-size: 30px; font-weight: 500; }
-.period-tag { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--gold); font-size: 9px; }
-.visitor-number { position: relative; z-index: 2; margin: 50px 0 30px; }
-.visitor-number span { display: block; color: var(--muted); font-size: 10px; }
-.visitor-number strong { color: var(--ivory); font-family: "Cormorant Garamond", serif; font-size: clamp(55px, 6vw, 86px); font-weight: 500; line-height: 1; }
+.section-heading--offline {
+  display: grid;
+  grid-template-columns: minmax(150px, .72fr) minmax(520px, 1.28fr);
+  align-items: start;
+  margin-bottom: 34px;
+}
+.section-heading--offline > .eyebrow { padding-top: 8px; }
+.offline-heading__copy { width: min(100%, 720px); justify-self: end; }
+.offline-heading__copy h2 { max-width: 670px; margin-top: 0; }
+.offline-heading__copy .section-note { max-width: 620px; margin-top: 13px; text-align: left; }
+.location-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+.location-card { display: grid; min-width: 0; gap: 17px; }
+.location-card__visual {
+  position: relative;
+  min-height: 350px;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 78% 25%, rgba(199, 166, 106, .18), transparent 26%),
+    linear-gradient(145deg, #252a26 0%, #191d1a 54%, #101311 100%);
+}
+.location-card:nth-child(2) .location-card__visual {
+  background:
+    radial-gradient(circle at 20% 24%, rgba(99, 114, 105, .24), transparent 28%),
+    linear-gradient(145deg, #202622 0%, #171b18 56%, #0d100e 100%);
+}
+.location-card__visual::before {
+  position: absolute;
+  inset: -34% -9% auto auto;
+  width: 72%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(199, 166, 106, .12);
+  border-radius: 50%;
+  content: "";
+}
+.location-card__visual::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 48%;
+  background: linear-gradient(180deg, transparent, rgba(7, 9, 8, .38));
+  content: "";
+}
+.location-card__topline { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.location-card__topline small { color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .2em; }
+.period-tag { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--gold); font-size: 9px; white-space: nowrap; }
+.visitor-number { position: absolute; z-index: 2; right: 28px; bottom: 28px; left: 28px; margin: 0; }
+.visitor-number span { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; }
+.visitor-number strong { color: var(--ivory); font-family: "Cormorant Garamond", serif; font-size: clamp(64px, 6vw, 92px); font-weight: 500; line-height: .82; }
 .visitor-number em { color: var(--gold); font-size: 13px; font-style: normal; }
-.location-metrics { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; overflow: hidden; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--line-soft); }
-.location-metrics div { min-height: 86px; padding: 15px; background: var(--panel); }
-.location-metrics span { display: block; color: var(--muted); font-size: 9px; }
-.location-metrics strong { display: block; margin-top: 5px; color: var(--ivory); font-size: 15px; }
+.location-card__caption { padding: 0 3px; }
+.location-card__caption h3 { margin: 0 0 14px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.location-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.location-metrics div { min-width: 0; padding: 1px 13px; border-left: 1px solid var(--line-soft); }
+.location-metrics div:first-child { padding-left: 0; border-left: 0; }
+.location-metrics span { display: block; overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.location-metrics strong { display: block; margin-top: 4px; overflow: hidden; color: var(--ivory); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
 
 .panel-grid--global { grid-template-columns: 1fr 1fr; }
 .global-card { min-height: 440px; padding: 33px; }
@@ -529,6 +572,9 @@ td .value-cell { color: var(--gold); font-variant-numeric: tabular-nums; }
   .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 110px; padding-bottom: 110px; }
   .hero__signal { display: none; }
   .panel-grid--perception, .panel-grid--global, .location-grid { grid-template-columns: 1fr; }
+  .section-heading--offline { grid-template-columns: 150px minmax(0, 1fr); }
+  .offline-heading__copy { width: 100%; }
+  .location-card__visual { min-height: 330px; }
   .evolution { grid-template-columns: repeat(2, 1fr); }
   .evolution article:nth-child(2) { border-right: 0; }
   .evolution article:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
@@ -552,11 +598,14 @@ td .value-cell { color: var(--gold); font-variant-numeric: tabular-nums; }
   .hero__copy > p { font-size: 14px; }
   .hero__meta { margin-top: 29px; }
   .section-heading { display: grid; align-items: start; gap: 12px; margin-bottom: 24px; }
+  .section-heading--offline { grid-template-columns: 1fr; gap: 10px; }
+  .section-heading--offline > .eyebrow { padding-top: 0; }
+  .offline-heading__copy .section-note { margin-top: 10px; }
   .section-heading h2 { font-size: 30px; }
   .section-note { max-width: none; text-align: left; }
   .kpi-grid { grid-template-columns: 1fr; }
   .kpi-card { min-height: 205px; }
-  .perception-panel, .quote-panel, .market-panel, .global-card, .location-card { padding: 22px; }
+  .perception-panel, .quote-panel, .market-panel, .global-card { padding: 22px; }
   .panel-grid { grid-template-columns: 1fr; }
   .evolution { grid-template-columns: 1fr; }
   .evolution article { min-height: 180px; border-right: 0; border-bottom: 1px solid var(--line-soft); }
@@ -567,7 +616,12 @@ td .value-cell { color: var(--gold); font-variant-numeric: tabular-nums; }
   .chart-wrap { min-height: 310px; margin-right: -10px; margin-left: -10px; }
   .metric-list { grid-template-columns: 1fr; }
   .location-card { min-height: 0; }
-  .visitor-number { margin-top: 38px; }
+  .location-card__visual { min-height: 295px; padding: 22px; }
+  .visitor-number { right: 22px; bottom: 24px; left: 22px; }
+  .visitor-number strong { font-size: clamp(62px, 21vw, 82px); }
+  .location-card__caption { padding: 0; }
+  .location-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
+  .location-metrics div:nth-child(3) { padding-left: 0; border-left: 0; }
   .growth-axis { grid-template-columns: 1fr; }
   .growth-axis article { min-height: 160px; border-right: 0; border-bottom: 1px solid var(--line-soft); }
   .growth-axis article:last-child { border-bottom: 0; }
@@ -713,9 +767,12 @@ td .value-cell { color: var(--gold); font-variant-numeric: tabular-nums; }
       </section>
 
       <section class="section" id="offline" data-observe aria-labelledby="offline-heading">
-        <div class="section-heading">
-          <div><span class="eyebrow">OFFLINE EXPERIENCE</span><h2 id="offline-heading">오프라인 공간은 전국 확산의 거점이 된다</h2></div>
-          <p class="section-note">집계 기간이 달라 방문객 수를 단순 순위로 비교하지 않습니다.</p>
+        <div class="section-heading section-heading--offline">
+          <span class="eyebrow">OFFLINE EXPERIENCE</span>
+          <div class="offline-heading__copy">
+            <h2 id="offline-heading">오프라인 공간은 전국 확산의 거점이 된다</h2>
+            <p class="section-note">집계 기간이 달라 방문객 수를 단순 순위로 비교하지 않습니다.</p>
+          </div>
         </div>
         <div class="location-grid" id="location-grid"></div>
       </section>
@@ -2506,9 +2563,14 @@ window.MICRO_LUXURY_DATA = [
     ];
     container.innerHTML = locations.map((location) => `
       <article class="location-card reveal">
-        <div class="location-card__head"><div><small>${location.code}</small><h3>${location.title}</h3></div><span class="period-tag">${location.period}</span></div>
-        <div class="visitor-number"><span>누적 방문객</span><strong>${number(location.visitor.lower)}</strong> <em>${location.visitor.unit}</em></div>
-        <div class="location-metrics">${location.metrics.map(([label, row]) => `<div><span>${label}</span><strong>${html(originalValue(row))}</strong></div>`).join("")}</div>
+        <div class="location-card__visual">
+          <div class="location-card__topline"><small>${location.code}</small><span class="period-tag">${location.period}</span></div>
+          <div class="visitor-number"><span>누적 방문객</span><strong>${number(location.visitor.lower)}</strong> <em>${location.visitor.unit}</em></div>
+        </div>
+        <div class="location-card__caption">
+          <h3>${location.title}</h3>
+          <div class="location-metrics">${location.metrics.map(([label, row]) => `<div><span>${label}</span><strong>${html(originalValue(row))}</strong></div>`).join("")}</div>
+        </div>
       </article>`).join("");
     observeReveals();
   }
